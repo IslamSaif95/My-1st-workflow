@@ -1,0 +1,44 @@
+name: upload/download artifact
+
+on: push 
+
+jobs: 
+  build:
+     concurrency:
+      group: deploy-${{ github.ref }}
+      cancel-in-progress: true
+
+     runs-on: ubuntu-latest
+     steps:
+        - name: checkout
+          uses: actions/checkout@v7
+        
+        - name: add execute permission
+          run: chmod +x script.sh
+        
+        - name: install cowsay
+          run: ./script.sh
+        
+        - uses: actions/upload-artifact@v7
+          with:
+            name: my-artifact
+            path: dragon.txt
+            retention-days: 2
+  
+  deploy:
+    
+    needL: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+         name: my-artifact
+      
+      - name: list
+        run: ls -l
+      
+      - name: read file dragon.txt
+        run: cat dragon.txt
