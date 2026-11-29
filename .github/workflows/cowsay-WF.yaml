@@ -1,15 +1,9 @@
 name: generate ascii artwork
 on: push
 
-concurrency:
- group: deploy-${{ github.ref }}
- cancel-in-progress: true
-
-
-
-
 
 jobs:
+
   test:
      runs-on: ubuntu-latest
      steps:
@@ -27,6 +21,7 @@ jobs:
             name: my-artifact
             path: dragon.txt
             retention-days: 2
+
   build:
      runs-on: ubuntu-latest
      steps:
@@ -44,10 +39,15 @@ jobs:
             name: my-artifact
             path: dragon.txt
             retention-days: 2
+            sleep: 10
   
   deploy:
-     runs-on: ubuntu-latest
-     steps:
+    concurrency:
+      group: deploy-${{ github.ref }}
+      cancel-in-progress: true
+    
+    runs-on: ubuntu-latest
+    steps:
         - name: checkout
           uses: actions/checkout@v7
         
