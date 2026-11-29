@@ -3,16 +3,16 @@ name: matrix strategy
 on: push
 
 jobs: 
- setup-node-18: 
+ deploy-images: 
 
   strategy:
      matrix:
-       os: [ubuntu-latest, macos-latest]
-       versions: [16,18,20]
+       os: [ubuntu-latest, ubuntu-20.4, windows-latest]
+       images: [hello-world, alpine]
 
   runs-on: ${{ matrix.os }}
   steps:
-    - name: install node
-      uses: actions/setup-node@v7
-      with:
-        node-version: ${{ matrix.versions }}
+    - name: echo docker details
+      run: docker info
+    - name: run image
+      run: docker run ${{ matrix.images }}
