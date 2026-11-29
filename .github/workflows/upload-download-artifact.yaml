@@ -27,7 +27,7 @@ jobs:
   
   deploy:
     
-    needL: build
+    need: build
     runs-on: ubuntu-latest
     steps:
       - name: checkout
