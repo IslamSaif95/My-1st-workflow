@@ -1,7 +1,6 @@
 name: matrix strategy 
 
-on: 
-  push: main
+on: push
 
 jobs: 
  setup-node-18: 
@@ -10,7 +9,7 @@ jobs:
      matrix:
        os: [ubuntu-latest, macos-latest]
        versions: [16,18,20]
-       
+
   runs-on: ${{ matrix.os }}
   steps:
     - name: install node
