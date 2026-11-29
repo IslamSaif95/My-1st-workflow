@@ -1,7 +1,46 @@
 name: generate ascii artwork
 on: push
+
+concurrency:
+ group: deploy-${{ github.ref }}
+
 jobs:
-  cowsay:
+  test:
+     runs-on: ubuntu-latest
+     steps:
+        - name: checkout
+          uses: actions/checkout@v7
+        
+        - name: add execute permission
+          run: chmod +x script.sh
+        
+        - name: install cowsay
+          run: ./script.sh
+        
+        - uses: actions/upload-artifact@v7
+          with:
+            name: my-artifact
+            path: dragon.txt
+            retention-days: 2
+  build:
+     runs-on: ubuntu-latest
+     steps:
+        - name: checkout
+          uses: actions/checkout@v7
+        
+        - name: add execute permission
+          run: chmod +x script.sh
+        
+        - name: install cowsay
+          run: ./script.sh
+        
+        - uses: actions/upload-artifact@v7
+          with:
+            name: my-artifact
+            path: dragon.txt
+            retention-days: 2
+  
+  deploy:
      runs-on: ubuntu-latest
      steps:
         - name: checkout
